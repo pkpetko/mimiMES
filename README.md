@@ -405,6 +405,7 @@ Košťál, P. (2026). *miniMES* (verzia 1.12.0) [Softvér]. Zenodo. https://doi.
 
 - DOI tejto verzie (1.12.0): [10.5281/zenodo.24747192](https://doi.org/10.5281/zenodo.24747192), používajte pri citovaní v publikáciách.
 - DOI všetkých verzií (vždy najnovšia): [10.5281/zenodo.24747191](https://doi.org/10.5281/zenodo.24747191).
+- Archív zdrojového kódu v Software Heritage: [swh:1:snp:64e713b247265f74bcb53eb70bcbce8f5929fa1e;origin=https://github.com/pkpetko/mimiMES](https://archive.softwareheritage.org/swh:1:snp:64e713b247265f74bcb53eb70bcbce8f5929fa1e;origin=https://github.com/pkpetko/mimiMES)
 
 Strojovo čitateľné údaje na citovanie sú v súbore [CITATION.cff](CITATION.cff)
 (na GitHube tlačidlo *Cite this repository*).
