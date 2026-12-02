@@ -4,6 +4,14 @@ type: software
 title: "miniMES"
 version: 1.12.0
 license: AGPL-3.0-or-later
+doi: 10.5281/zenodo.24747191
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24747191
+    description: "Concept DOI (všetky verzie, vždy najnovšia)"
+  - type: doi
+    value: 10.5281/zenodo.24747192
+    description: "DOI verzie 1.12.0"
 repository-code: "https://github.com/pkpetko/mimiMES"
 authors:
   - family-names: "Košťál"
