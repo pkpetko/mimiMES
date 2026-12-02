@@ -1,0 +1,105 @@
+# ==============================================================================
+# FILENAME: katalog.yaml
+# VERSION: 1.02.00
+# AUTHOR: Claude (podľa zadania Petra)
+# DATE: 2026-11-14
+# LAST_MODIFIED: 2026-11-14
+# CHANGES: v1.02.00 - FEATURE: voliteľné diely sa môžu opakovať (zmena oproti originálu, Peter 2026-11-14)
+# CHANGES: v1.01.00 - FEATURE: sekcia nc_programy (čísla programov pre handshake v2)
+# CHANGES: v1.00.00 - FEATURE: prvá verzia katalógu dielcov, výrobkov a pravidiel linky
+# DESCRIPTION:
+#   Zdroj pravdy pre simuláciu výroby na Festo iCIM 3000 (mini-MES).
+#   Rovnaký obsah je v projekte "HW kluč" ako mini-mes/katalog.yaml.
+#   Časy vo formáte "m:ss" (simulovaný čas).
+#   Hodnoty označené # PREDPOKLAD potvrdil Peter 2026-11-14 ako "áno".
+# USAGE:
+#   Načítava ho katalog.py (MES aj simulátor); cesta v config.yaml -> mes.katalog.
+# ==============================================================================
+
+dielce:
+  part0:
+    nazov: Doska
+    typ: vyrabany
+    stanica: frezovacka
+    cas: "5:38"
+    varianty: 3                 # varianty sa líšia len číslom NC programu, čas rovnaký
+    kontrola:                   # po frézovaní, pred montážou
+      stanica: kontrola
+      operacia: kontrola rozmeru
+      cas: "1:28"
+      nepodarok: vyradiť a vyrobiť novú dosku
+  part1:
+    nazov: Držiak
+    typ: vyrabany
+    stanica: sustruh
+    cas: "2:50"
+    varianty: 5                 # líšia sa len číslom NC programu, čas rovnaký
+  part2:
+    nazov: Thermo
+    typ: nakupovany
+    zdroj: zásobník pri montáži
+    kapacita_zasobnika: 20      # PREDPOKLAD
+  part3:
+    nazov: Hydro
+    typ: nakupovany
+    zdroj: zásobník pri montáži
+    kapacita_zasobnika: 20      # PREDPOKLAD
+  part4:
+    nazov: Pero
+    typ: nakupovany
+    zdroj: zásobník pri montáži
+    kapacita_zasobnika: 20      # PREDPOKLAD
+
+vyrobok:
+  povinne: [part0, part1]       # vždy doska + držiak
+  volitelne: [part2, part3, part4]   # podľa konfigurácie, môžu sa opakovať (zmena oproti originálu)
+  kod: "D<variant dosky>-H<variant držiaka>[-T...][-Y...][-P...]"   # T=Thermo, Y=Hydro, P=Pero
+  pismena: {T: part2, Y: part3, P: part4}
+  opakovanie: "písmeno = 1 ks, napr. D3-H2-T-T = 2x Thermo; max. kapacita zásobníka (20)"
+  priklady: ["D1-H1", "D2-H4-T-P", "D3-H5-T-Y-P", "D3-H2-T-T"]
+  montaz:
+    stanica: montaz
+    cas_na_operaciu: "0:48"
+    pocet_operacii: "počet dielov - 1"   # D+H = 1 montáž (0:48), D+H+T+T = 3 montáže (2:24)
+
+linka:
+  sklad:
+    pozicie: 48                 # 1 pozícia = 1 paleta = 1 kus (polotovar / diel / výrobok)
+    obsah: [polotovar part0, polotovar part1, part0, part1, hotové výrobky]
+    vyskladnenie: "0:30"        # PREDPOKLAD
+    naskladnenie: "0:30"        # PREDPOKLAD
+    pociatocny_stav: náhodný (polotovary + niekoľko hotových dielov náhodných variantov)
+  doprava:
+    presun_medzi_stanicami: "0:20"   # PREDPOKLAD
+    palety: 8                        # PREDPOKLAD, obmedzuje rozpracovanosť
+
+# Čísla programov posielané do PLC (handshake v2: program, param)
+nc_programy:
+  1:   {stanica: sklad, nazov: vyskladnenie, cas: "0:30"}        # param = pozícia
+  2:   {stanica: sklad, nazov: naskladnenie, cas: "0:30"}        # param = pozícia
+  101: {stanica: frezovacka, nazov: doska variant 1, cas: "5:38"}
+  102: {stanica: frezovacka, nazov: doska variant 2, cas: "5:38"}
+  103: {stanica: frezovacka, nazov: doska variant 3, cas: "5:38"}
+  201: {stanica: sustruh, nazov: držiak variant 1, cas: "2:50"}
+  202: {stanica: sustruh, nazov: držiak variant 2, cas: "2:50"}
+  203: {stanica: sustruh, nazov: držiak variant 3, cas: "2:50"}
+  204: {stanica: sustruh, nazov: držiak variant 4, cas: "2:50"}
+  205: {stanica: sustruh, nazov: držiak variant 5, cas: "2:50"}
+  301: {stanica: kontrola, nazov: kontrola rozmeru dosky, cas: "1:28"}
+  401: {stanica: montaz, nazov: montáž, cas: "0:48", krat_param: true}  # param = počet operácií
+
+pravidla:
+  - Diel (správny variant) na sklade sa použije, inak sa vyrobí.
+  - Montáž začne, až keď sú k dispozícii všetky diely výrobku.
+  - Doska a držiak prídu na montáž každý na svojej palete; montuje sa 1 výrobok naraz.
+  - Prázdny zásobník pri montáži zastaví montáž, kým sa nedoplní (ručne cez GUI).
+  - Náhodné poruchy vypnuté; poruchy vyvoláva inštruktor cez GUI.
+  - Chýbajúci polotovar - úloha čaká ("chýba materiál"), polotovar sa dá doplniť.
+
+odvodene:
+  uzke_hrdlo: frezovacka (338 s)
+  max_vykon: "3600 / 338 ≈ 10,6 výrobku/h (bez dopravy a skladu, keď sa dosky vyrábajú)"
+
+# ==============================================================================
+# ========================= END OF FILE ========================================
+# ==============================================================================

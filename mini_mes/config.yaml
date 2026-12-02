@@ -1,0 +1,120 @@
+# ==============================================================================
+# FILENAME: config.yaml
+# VERSION: 1.08.00
+# AUTHOR: Claude (pre Petra)
+# DATE: 2026-11-14
+# LAST_MODIFIED: 2026-11-14
+# CHANGES: v1.08.00 - FEATURE: sekcia python.venv – spoločný venv pre Linux (install.sh, start.sh)
+# CHANGES: v1.07.00 - FEATURE: mes.opt_refresh_s (pravidelný prepočet plánu)
+# CHANGES: v1.06.00 - FEATURE: mes.strategy opt, mes.objective, mes.opt_budget_s (optimalizátor)
+# CHANGES: v1.05.00 - FEATURE: mes.log_dir (log výroby), mes.stall_alarm_s (strážca "linka stojí")
+# CHANGES: v1.04.00 - FEATURE: mes.mode a mes.strategy (predvolené hodnoty; menia sa v MES)
+# CHANGES: v1.03.01 - DOC: stavy PLC 4 = porucha, 5 = nepodarok
+# CHANGES: v1.03.00 - FEATURE: katalóg, seed, time_scale, handshake v2 (program, param);
+# CHANGES:           sekcia routes zrušená (trasy vznikajú z katalógu)
+# CHANGES: v1.02.00 - FEATURE: sekcia sim_gui (adresa GUI simulátora)
+# CHANGES: v1.01.00 - FEATURE: mes.start_timeout_s, mes.step_lost_timeout_s
+# CHANGES: v1.00.00 - FEATURE: prvá verzia konfigurácie kostry mini-MES
+# DESCRIPTION:
+#   Jediné miesto, ktoré popisuje fyzický svet: stanice, ich adresy, layout
+#   handshake v DB, zrýchlenie času. Výrobky a časy sú v katalog.yaml.
+#   Pri prechode na reálnu linku iCIM 3000 sa mení len tento súbor
+#   (IP, port 102, rack/slot, číslo DB, offsety) a time_scale = 1.
+#   Hodnoty handshake sú DOČASNÉ — kým nepoznáme reálne tagy z pôvodného OPC.
+# USAGE:
+#   Načítava ho sim_plc.py aj web.py (cez mes_core.py).
+# ==============================================================================
+
+python:                        # len Linux (install.sh, start.sh, report.sh); Windows používa .venv
+  venv: ~/venv                 # spoločný venv pre všetky projekty; ak neexistuje, vytvorí sa
+                               # (~ = domovský priečinok, relatívna cesta = od priečinka mini-MES)
+
+mes:
+  db_path: mes.sqlite          # SQLite databáza (zákazky, sklad, úlohy)
+  katalog: katalog.yaml        # dielce, výrobky, časy, NC programy
+  seed: 42                     # náhodný počiatočný stav skladu (rovnaký seed = rovnaký stav)
+  mode: auto                   # auto = výroba sa spustí po zadaní zákazky, manual = tlačidlom Štart
+  strategy: fifo               # fifo = poradie zadania, priority = podľa priority zákazky (1 = najvyššia),
+                               # opt = poradie z optimalizátora
+  objective: makespan          # cieľ optimalizátora: makespan = najkratší celkový čas, priority = vážený
+  opt_budget_s: 1.5            # max. čas hľadania poradia (reálne s)
+  opt_refresh_s: 600           # počas výroby prepočítať plán každých N sim. s (0 = len pri zmene)
+  poll_interval_s: 0.03        # perióda cyklu MES; x time_scale = presnosť sim. času (0,6 s)
+  start_timeout_s: 10.0        # max. čakanie na busy po štarte, potom krok = error (reálny čas)
+  step_lost_timeout_s: 5.0     # PLC hlási idle počas práce dlhšie -> krok = error (reálny čas)
+  log_dir: logs                # log výroby: logs/vyroba_RRRRMMDD.log (jeden súbor na deň)
+  stall_alarm_s: 60            # sim. s, keď výroba beží a nič sa nehýbe -> ALARM "linka stojí"
+
+sim:
+  time_scale: 20               # zrýchlenie: 1 s reálne = 20 s simulované (reálna linka: 1)
+
+web:
+  host: 127.0.0.1
+  port: 8000
+
+sim_gui:                       # GUI simulátora (sim_plc.py); prístup z iných PC: host 0.0.0.0
+  host: 127.0.0.1
+  port: 8001
+
+# Layout handshake v dátovom bloku každej stanice (DOČASNÝ!)
+#   cmd      BYTE  0 = nič, 1 = štart          (píše MES)
+#   order_id INT   číslo zákazky, big-endian   (píše MES)
+#   status   BYTE  0 idle, 1 busy, 2 done, 3 error, 4 porucha, 5 nepodarok  (píše PLC)
+#   ack      BYTE  1 = MES prevzal výsledok     (píše MES, nuluje PLC)
+#   program  INT   číslo NC programu / operácie (píše MES)
+#   param    INT   pozícia v sklade / počet montážnych operácií (píše MES)
+handshake:
+  db_number: 100
+  size: 12
+  offsets:
+    cmd: 0
+    order_id: 2
+    status: 4
+    ack: 6
+    program: 8
+    param: 10
+
+# Stanice. Simulátor používa porty 10201+ (port 102 vyžaduje root/admin).
+# Reálne S7-300: ip = adresa PLC/CP, port = 102, rack = 0, slot = 2 (typicky).
+stations:
+  - id: sklad
+    name: Sklad
+    ip: 127.0.0.1
+    port: 10201
+    rack: 0
+    slot: 2
+    sim: {work_time_s: 2.0, error_rate: 0.0}
+  - id: sustruh
+    name: Sústruh
+    ip: 127.0.0.1
+    port: 10202
+    rack: 0
+    slot: 2
+    sim: {work_time_s: 5.0, error_rate: 0.0}
+  - id: frezovacka
+    name: Frézovačka
+    ip: 127.0.0.1
+    port: 10203
+    rack: 0
+    slot: 2
+    sim: {work_time_s: 6.0, error_rate: 0.0}
+  - id: montaz
+    name: Montáž
+    ip: 127.0.0.1
+    port: 10204
+    rack: 0
+    slot: 2
+    sim: {work_time_s: 4.0, error_rate: 0.0}
+  - id: kontrola
+    name: Kontrola
+    ip: 127.0.0.1
+    port: 10205
+    rack: 0
+    slot: 2
+    sim: {work_time_s: 3.0, error_rate: 0.0}
+
+# Pozn.: sim.work_time_s sa použije len pre program, ktorý nie je v katalógu.
+
+# ==============================================================================
+# ========================= END OF FILE ========================================
+# ==============================================================================

@@ -1,0 +1,20 @@
+# ==============================================================================
+# FILENAME: requirements.txt
+# VERSION: 1.00.00
+# AUTHOR: Claude (pre Petra)
+# DATE: 2026-11-14
+# LAST_MODIFIED: 2026-11-14
+# CHANGES: v1.00.00 - FEATURE: závislosti kostry mini-MES
+# DESCRIPTION:
+#   Python balíky pre mini-MES. Testované s python-snap7 3.5.0 (čistý Python,
+#   bez natívnej knižnice) — API servera/klienta sa medzi verziami 1.x a 3.x líši.
+# USAGE:
+#   pip install -r requirements.txt
+# ==============================================================================
+python-snap7>=3.5,<4
+fastapi>=0.110
+uvicorn>=0.29
+pyyaml>=6.0
+# ==============================================================================
+# ========================= END OF FILE ========================================
+# ==============================================================================
