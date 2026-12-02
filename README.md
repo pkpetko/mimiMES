@@ -399,7 +399,7 @@ Plné znenie licencie je v súbore [LICENSE](LICENSE).
 
 ## Ako citovať
 
-Košťál, P. (2026). *mimiMES* (verzia 1.12.0) [Softvér]. Zenodo. DOI bude doplnené po vydaní.
+Košťál, P. (2026). *miniMES* (verzia 1.12.0) [Softvér]. Zenodo. DOI bude doplnené po vydaní.
 
 Strojovo čitateľné údaje na citovanie sú v súbore [CITATION.cff](CITATION.cff)
 (na GitHube tlačidlo *Cite this repository*).

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Ak používate tento softvér, citujte ho prosím takto."
 type: software
-title: "mimiMES"
+title: "miniMES"
 version: 1.12.0
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/pkpetko/mimiMES"
