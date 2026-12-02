@@ -388,6 +388,26 @@ Chybnú úlohu vráti do výroby tlačidlo **Reset** v zozname úloh
 - `GET /api/state` obsahuje aj `alarm` (strážca) a `net` (potreba dielov vrátane polotovarov)
 - simulátor: `POST /api/sim/estop` — núdzový stop celej linky (prepínač)
 
+## Licencia
+
+Copyright © 2025-2026 Peter Košťál.
+
+Tento program je slobodný softvér: môžete ho šíriť a upravovať podľa podmienok
+GNU Affero General Public License, ktorú vydala Free Software Foundation, verzie 3
+alebo (podľa vašej voľby) ktorejkoľvek neskoršej verzie (SPDX: `AGPL-3.0-or-later`).
+Plné znenie licencie je v súbore [LICENSE](LICENSE).
+
+## Ako citovať
+
+Košťál, P. (2026). *mimiMES* (verzia 1.12.0) [Softvér]. Zenodo. DOI bude doplnené po vydaní.
+
+Strojovo čitateľné údaje na citovanie sú v súbore [CITATION.cff](CITATION.cff)
+(na GitHube tlačidlo *Cite this repository*).
+
+## Poznámka k vývoju
+
+Pri vývoji softvéru boli použité nástroje umelej inteligencie (Claude od Anthropic).
+
 <!--
 ==============================================================================
 ========================= END OF FILE ========================================

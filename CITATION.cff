@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Ak používate tento softvér, citujte ho prosím takto."
+type: software
+title: "mimiMES"
+version: 1.12.0
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/pkpetko/mimiMES"
+authors:
+  - family-names: "Košťál"
+    given-names: "Peter"
+    orcid: "https://orcid.org/0000-0001-6622-6174"
+keywords:
+  - MES
+  - manufacturing execution system
+  - PLC
+  - Siemens S7
+  - simulation
+  - production scheduling
+abstract: "Prototyp výrobného informačného systému (MES) pre výrobnú linku so Siemens S7 vrátane simulátora PLC, plánovania a optimalizácie poradia zákaziek."
