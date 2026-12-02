@@ -35,6 +35,8 @@ USAGE:
 
 # mini-MES — v1.12
 
+[![DOI](https://zenodo.org/badge/github/1480405754.svg)](https://doi.org/10.5281/zenodo.24747191)
+
 > **Windows:** inštalácia a použitie krok za krokom sú v **[NAVOD.md](NAVOD.md)**
 > (`install.bat` raz, potom `start.bat`). Tento súbor je technický popis.
 
@@ -399,7 +401,10 @@ Plné znenie licencie je v súbore [LICENSE](LICENSE).
 
 ## Ako citovať
 
-Košťál, P. (2026). *miniMES* (verzia 1.12.0) [Softvér]. Zenodo. DOI bude doplnené po vydaní.
+Košťál, P. (2026). *miniMES* (verzia 1.12.0) [Softvér]. Zenodo. https://doi.org/10.5281/zenodo.24747192
+
+- DOI tejto verzie (1.12.0): [10.5281/zenodo.24747192](https://doi.org/10.5281/zenodo.24747192), používajte pri citovaní v publikáciách.
+- DOI všetkých verzií (vždy najnovšia): [10.5281/zenodo.24747191](https://doi.org/10.5281/zenodo.24747191).
 
 Strojovo čitateľné údaje na citovanie sú v súbore [CITATION.cff](CITATION.cff)
 (na GitHube tlačidlo *Cite this repository*).
